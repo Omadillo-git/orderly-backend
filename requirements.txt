@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlalchemy>=2.0
+psycopg[binary]
+psycopg2-binary
+alembic
+pydantic>=2
+python-dotenv
+python-jose[cryptography]
+passlib[bcrypt]
+pytest
+httpx

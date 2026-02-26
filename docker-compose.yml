@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:15
+    container_name: orderly_db
+    restart: always
+    environment:
+      POSTGRES_USER: orderly
+      POSTGRES_PASSWORD: orderly
+      POSTGRES_DB: orderly_db
+      JWT_SECRET: super-secret-key-change-in-prod
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 15
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: .
+    container_name: orderly_backend
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+    ports:
+      - "8001:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://orderly:orderly@db:5432/orderly_db
